@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  bms-node:
+    build: .
+    container_name: bms-node
+    ports:
+      - "1880:1880"
+    volumes:
+      - bms-data:/app/data
+    environment:
+      - MQTT_HOST=10.25.8.126
+      - MQTT_PORT=1883
+      - MQTT_USERNAME=mumu
+      - MQTT_PASSWORD=D18601315
+      - MQTT_TOPIC=T
+      - HA_DISCOVERY_PREFIX=homeassistant
+      - PORT=1880
+    restart: unless-stopped
+
+volumes:
+  bms-data:
